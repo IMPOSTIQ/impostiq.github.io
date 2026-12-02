@@ -167,8 +167,8 @@
 <p>The game engine automatically transforms based on the time of year, changing the UI, metadata, and background music!</p>
 
 <ul>
-  <li><strong>Halloween Event (Oct 24 - Nov 7):</strong> Unlocks a spooky UI, eerie music, and a special Halloween category (Vampires, Zombies, Jack-O-Lanterns).</li>
-  <li><strong>Christmas Event (Dec 18 - Jan 1):</strong> The UI freezes over with festive jingles and a dedicated Christmas category (Reindeer, Eggnog, Santa Claus).</li>
+  <li><strong>Halloween Event (Oct 24 - Nov 7):</strong> Unlocks a spooky UI (the 'O' in the title logo turns into a Jack-O-Lantern), eerie music, and a special Halloween category (Vampires, Zombies, Jack-O-Lanterns).</li>
+  <li><strong>Christmas Event (Dec 18 - Jan 1):</strong> The UI freezes over with festive jingles, a dedicated Christmas category (Reindeer, Eggnog, Santa Claus), and the 'O' in the title logo randomly transforms into Santa Claus or a Christmas Cookie!</li>
 </ul>
 
 <br>
@@ -222,7 +222,7 @@
   <li><strong>Infrastructure &amp; Load Balancing:</strong> Time-based Database Load Balancing (Dynamically checks the Pacific Time Zone and swaps between primary Firebase instances 'APP1' and 'APP2' at 12:00 PT to prevent rate limit throttling).</li>
   <li><strong>Communigories Architecture:</strong> User-generated categories are pushed to a completely separate, dedicated Firebase instance to safely handle public uploads, votes, and queries without congesting live game servers.</li> 
   <li><strong>WebView/APK Fallbacks:</strong> The game detects if it's running inside an iOS UIWebView or an Android APK wrapper and dynamically disables the 3D depth layering on cards to prevent native graphical glitching.</li>
-  <li><strong>Avatars &amp; Style Switching:</strong> Auto-generated on the fly using Dicebear 10.x. Players can tap/click the avatar preview box in the name input field to cycle between 8 custom avatar styles.</li>
+  <li><strong>Avatars &amp; Style Switching:</strong> Auto-generated on the fly using Dicebear 10.x &amp; 11.x. Players can tap/click the avatar preview box in the name input field to cycle between 9 custom avatar styles.</li>
   <li><strong>Audio Engine:</strong> Custom-built <code>audioManager</code> for parallel SFX, automatic iOS Web Audio unlocking, and looping music states.</li>
 </ul>
 
@@ -237,6 +237,8 @@
 | **5** | <a href="#!"><img src="https://i.ibb.co/chqGhP0g/Impostiq-Avatar-Styles-glyphs.png" width="48" height="48" style="border-radius: 8px;"></a> | **Glyphs** | Abstract symbolic icon glyphs. |
 | **6** | <a href="#!"><img src="https://i.ibb.co/7NdTDpnz/Impostiq-Avatar-Styles-shape-grid.png" width="48" height="48" style="border-radius: 8px;"></a> | **Shape Grid** | Modern generative mosaic tiles. |
 | **7** | <a href="#!"><img src="https://i.ibb.co/Pz4Pv90L/Impostiq-Avatar-Style-cameo.png" width="48" height="48" style="border-radius: 8px;"></a> | **Cameo** | Vintage profile silhouette portraits with colorful body shapes. |
+| **8** | <a href="#!"><img src="https://api.dicebear.com/11.x/gaze-3d/svg?animation=true&bodyColor=cccccc&blinkAnimation=false&shapeVariant=arch,circle,column,diamond,hexagon,octagon,pentagon,pill,square,triangle&eyesVariant=bars,beans,happy,squint&backgroundColor=16161c&inkColor=1c1c1c&seed=Impostiq" width="48" height="48" style="border-radius: 8px;"></a> | **Gaze 3D** | Animated 3D-styled retro characters with geometric shapes and expressive eyes. |
+| **9** | <a href="#!"><img src="https://i.ibb.co/27LkvNY7/Impostiq-Avatar-Style-shape-face.png" width="48" height="48" style="border-radius: 8px;"></a> | **Shape Face** | Minimalist geometric shape characters with varied face positions and expressions. |
 
 <h4>Secret Agent Easter Eggs</h4>
 <p>Typing specific classified spy codenames (such as <code>James Bond</code> or <code>007</code>) bypasses the random vector generator entirely and assigns hidden secret agent visuals.</p>
