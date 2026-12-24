@@ -2868,15 +2868,15 @@
                             </button>
                         )}
 
-                        <div className={`relative z-10 flex-1 w-full flex flex-col items-center justify-center ${isSupercell ? 'gap-1 -translate-y-1' : 'gap-3'} transition-transform duration-150 group-active:scale-[0.95] transform-gpu origin-center will-change-transform`}>
+                        <div className={`relative z-10 flex-1 w-full flex flex-col items-center justify-center ${isSupercell ? 'gap-1 -translate-y-1' : 'gap-3'}`}>
                             <FaIcon 
                                 key={iconSource}
                                 name={iconSource} 
                                 sizeClass="text-3xl" 
-                                className={`transition-transform duration-300 drop-shadow-md ${
+                                className={`drop-shadow-md opacity-100 group-hover:opacity-100 ${
                                     isMystery 
-                                        ? `w-10 h-10 ${isSelected ? 'rotate-0 opacity-100' : 'opacity-100 group-hover:opacity-100 group-hover:rotate-0'}`
-                                        : `transition-colors ${isSupercell ? "brightness-125" : (isSeasonal ? "brightness-125" : (isSelected ? "text-brand-400" : "text-slate-500 group-hover:text-slate-300"))}`
+                                        ? 'w-10 h-10'
+                                        : `transition-colors ${isSupercell || isSeasonal ? "brightness-125" : (isSelected ? "text-brand-400" : "text-slate-500 group-hover:text-slate-300")}`
                                 }`}
                             />
                             <span className={`text-xs font-bold tracking-wide text-center leading-tight line-clamp-2 px-1 w-full break-words ${isSupercell || isSeasonal || isMystery ? 'text-white' : 'text-white'}`}>{smartCapitalize(customCategoryNames[cat] || cat)}</span>
