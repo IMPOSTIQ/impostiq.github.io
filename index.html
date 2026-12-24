@@ -1926,13 +1926,23 @@
                     
                     <div className="relative w-full max-w-sm rounded-[2rem] border border-white/5 shadow-[0_0_50px_rgba(0,0,0,0.5)] animate-slide-up flex flex-col overflow-hidden bg-[#040716]">
                         
-                        <div className="absolute top-0 left-0 w-full h-[70%] z-0 pointer-events-none" style={{
-                            backgroundImage: "linear-gradient(to bottom, rgba(4, 7, 22, 0) 0%, rgba(4, 7, 22, 0) 20%, #040716 80%), url('https://i.ibb.co/35bzbvT3/support-backgroundblob.png')",
-                            backgroundSize: "cover",
-                            backgroundPosition: "top center",
-                            filter: "brightness(1.12) saturate(1.05)",
-                            opacity: 1
-                        }}></div>
+                        <div className="absolute top-0 left-0 w-full h-[70%] z-0 pointer-events-none">
+							<div
+								className="absolute inset-0 z-0"
+								style={{
+									backgroundImage: "url('https://i.ibb.co/35bzbvT3/support-backgroundblob.png')",
+									backgroundSize: "cover",
+									backgroundPosition: "top center",
+									filter: "brightness(1.12) saturate(1.05)"
+								}}
+							></div>
+							<div
+								className="absolute inset-x-0 top-0 bottom-[-2px] z-10 pointer-events-none"
+								style={{
+									background: "linear-gradient(to bottom, rgba(4, 7, 22, 0) 0%, rgba(4, 7, 22, 0) 20%, #040716 80%, #040716 100%)"
+								}}
+							></div>
+						</div>
 
                         <button onClick={onClose} className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center bg-[#182032] rounded-full text-white/70 hover:bg-[#242e44] hover:text-white active:scale-90 transition z-20 shadow-md">
                             <FaIcon name="icon-xmark" className="" />
