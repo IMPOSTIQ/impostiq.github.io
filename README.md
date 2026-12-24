@@ -35,7 +35,7 @@
 
 <p>Players must take turns asking each other questions or stating facts to figure out who the spy is. The Agents want to be specific enough to prove they know the word, but vague enough so the Imposter doesn't figure it out and blend in!</p> 
 
-<p>With over <strong>8,500+ words</strong> across <strong>28 categories</strong>, plus an endless community vault of custom user-generated categories, no two games are ever the same.</p>
+<p>With over <strong>8,500+ words</strong> across <strong>27 categories</strong> (plus Mystery Mode), and an endless community vault of custom user-generated categories, no two games are ever the same.</p>
 
 <br>
 
@@ -59,11 +59,11 @@
   <li><strong>Easy Invites:</strong> Share a dynamic 10-character deep-link or a custom QR code. Joining is instant.</li>
   <li><strong>Category Voting:</strong> The host doesn't dictate the theme; all players vote for the category they want. Ties are resolved randomly.</li>
   <li><strong>Mission Sequence:</strong> To prevent chaotic talking, the game generates a randomized Turn Order list so everyone is forced to interrogate and be interrogated.</li>
-  <li><strong>Interactive Voting & Records:</strong> When the countdown timer ends (or a majority votes to end early), players use a secret interactive UI to lock in their suspects. At the end of the match, an intricate voting record shows exactly who betrayed whom.</li>
+  <li><strong>Interactive Voting &amp; Records:</strong> When the countdown timer ends (or a majority votes to end early), players use a secret interactive UI to lock in their suspects. At the end of the match, an intricate voting record shows exactly who betrayed whom.</li>
 </ul>
 
 <h4>
-  <picture><img draggable="false" src="http://em-content.zobj.net/source/microsoft-teams/337/mobile-phone_1f4f1.png" width="24" align="absmiddle"></picture>&nbsp;
+  <picture><img draggable="false" src="https://em-content.zobj.net/source/microsoft-teams/337/mobile-phone_1f4f1.png" width="24" align="absmiddle"></picture>&nbsp;
   <picture><img draggable="false" src="https://i.ibb.co/spS2db4k/53dc9cd8753a1f87c7b0e3abb3f8f20b.png" alt="Play on This Device" height="17" align="absmiddle" style="margin-top: 3px;"></picture>
 </h4>
 <p>Hanging out in person? You only need <strong>one phone</strong> to play.</p>
@@ -78,7 +78,7 @@
          width="13" 
          style="vertical-align: middle;">
   </picture> 
-  microphone icon to record custom <em>"Hey, it's your turn!"</em> voice notes that play automatically when the phone is passed.
+  microphone icon to record custom <em>"Hey, it's your turn!"</em> voice notes (up to 3.5 seconds) that play automatically when the phone is passed.
 </li>
 </ul>
 
@@ -95,14 +95,14 @@
   </picture>
 </p>
 
-<p>Tired of the standard 28 categories? Enter <strong>Communigories</strong>, a dynamic global community vault where players can create, share, and discover custom user-generated categories!</p>
+<p>Tired of the standard 27 categories? Enter <strong>Communigories</strong>, a dynamic global community vault where players can create, share, and discover custom user-generated categories!</p>
 
 <ul>
-  <li><strong>Create Your Own:</strong> Build custom word banks (minimum 10 words), assign a 3D visual icon, and upload them to the community feed.</li>
+  <li><strong>Create &amp; Edit Your Own:</strong> Build custom word banks (minimum 10 words), define a custom word noun (e.g., "Players" or "Shows"), assign one of 292 3D visual icons, and publish or edit them anytime.</li>
   <li><strong>Trending &amp; Newest:</strong> Browse hundreds of unique packs created by players around the world, sorted by popularity (downloads) and release date.</li>
   <li><strong>Private Categories:</strong> Hosting an inside-joke game? Toggle "Private" to hide your category from the public feed, making it accessible only via a direct share link.</li>
   <li><strong>Library Management:</strong> Save your favorite Communigories to your local device. You can easily toggle them on/off for <em>Play on This Device</em> or <em>Play with Friends</em> games without having to delete them.</li>
-  <li><strong>Instant Deep Linking:</strong> Found a category you love? Instantly launch a lobby utilizing that specific custom word bank with a single click. In <em>Play with Friends</em> mode, any custom categories you have enabled automatically sync to the lobby for everyone to vote on!</li>
+  <li><strong>Shareable Links &amp; Auto-Sync:</strong> Share direct links to any category so friends can view and save it instantly. In <em>Play with Friends</em> mode, any custom categories enabled on any player's device automatically sync to the lobby for everyone to vote on!</li>
 </ul>
 
 <br>
@@ -167,8 +167,8 @@
 <p>The game engine automatically transforms based on the time of year, changing the UI, metadata, and background music!</p>
 
 <ul>
-  <li><strong>Halloween Event (Oct 24 - Nov 7):</strong> Unlocks a spooky UI (the 'O' in the title logo turns into a Jack-O-Lantern), eerie music, and a special Halloween category (Vampires, Zombies, Jack-O-Lanterns).</li>
-  <li><strong>Christmas Event (Dec 18 - Jan 1):</strong> The UI freezes over with festive jingles, a dedicated Christmas category (Reindeer, Eggnog, Santa Claus), and the 'O' in the title logo randomly transforms into Santa Claus or a Christmas Cookie!</li>
+  <li><strong>Halloween Event (Oct 24 - Nov 7):</strong> Unlocks a spooky UI (the 'O' in the title logo turns into a Jack-O-Lantern), a Jack-O-Lantern favicon, eerie music, themed share invites, and a special Halloween category (Vampires, Zombies, Jack-O-Lanterns).</li>
+  <li><strong>Christmas Event (Dec 18 - Jan 1):</strong> Unlocks festive music, a snowman favicon, themed share invites, a dedicated Christmas category (Reindeer, Eggnog, Santa Claus), and the 'T' in the title logo transforms into a Christmas Tree!</li>
 </ul>
 
 <br>
@@ -219,8 +219,8 @@
 <ul>
   <li><strong>Frontend:</strong> React 18, Tailwind CSS, Framer Motion (for dynamic 3D card tilt physics and spring animations).</li>
   <li><strong>Backend:</strong> Firebase Firestore (Real-time NoSQL state management) &amp; Firebase Auth.</li>
-  <li><strong>Infrastructure &amp; Load Balancing:</strong> Time-based Database Load Balancing (Dynamically checks the Pacific Time Zone and swaps between primary Firebase instances 'APP1' and 'APP2' at 12:00 PT to prevent rate limit throttling).</li>
-  <li><strong>Communigories Architecture:</strong> User-generated categories are pushed to a completely separate, dedicated Firebase instance to safely handle public uploads, votes, and queries without congesting live game servers.</li> 
+  <li><strong>Infrastructure &amp; Load Balancing:</strong> Time-based Database Load Balancing (dynamically checks the Pacific Time Zone and swaps between primary Firebase instances 'APP1' and 'APP2' at 12:00 PT, with automatic cross-database fallback if a lobby was created right before the switch).</li>
+  <li><strong>Communigories Architecture:</strong> User-generated categories are hosted on a separate, dedicated Firebase instance with IndexedDB offline persistence to handle public uploads, edits, and queries without congesting live game servers.</li> 
   <li><strong>WebView/APK Fallbacks:</strong> The game detects if it's running inside an iOS UIWebView or an Android APK wrapper and dynamically disables the 3D depth layering on cards to prevent native graphical glitching.</li>
   <li><strong>Avatars &amp; Style Switching:</strong> Auto-generated on the fly using Dicebear 10.x &amp; 11.x. Players can tap/click the avatar preview box in the name input field to cycle between 9 custom avatar styles.</li>
   <li><strong>Audio Engine:</strong> Custom-built <code>audioManager</code> for parallel SFX, automatic iOS Web Audio unlocking, and looping music states.</li>
@@ -237,11 +237,14 @@
 | **5** | <a href="#!"><img src="https://i.ibb.co/chqGhP0g/Impostiq-Avatar-Styles-glyphs.png" width="48" height="48" style="border-radius: 8px;"></a> | **Glyphs** | Abstract symbolic icon glyphs. |
 | **6** | <a href="#!"><img src="https://i.ibb.co/7NdTDpnz/Impostiq-Avatar-Styles-shape-grid.png" width="48" height="48" style="border-radius: 8px;"></a> | **Shape Grid** | Modern generative mosaic tiles. |
 | **7** | <a href="#!"><img src="https://i.ibb.co/Pz4Pv90L/Impostiq-Avatar-Style-cameo.png" width="48" height="48" style="border-radius: 8px;"></a> | **Cameo** | Vintage profile silhouette portraits with colorful body shapes. |
-| **8** | <a href="#!"><img src="https://api.dicebear.com/11.x/gaze-3d/svg?animation=true&bodyColor=cccccc&blinkAnimation=false&shapeVariant=arch,circle,column,diamond,hexagon,octagon,pentagon,pill,square,triangle&eyesVariant=bars,beans,happy,squint&backgroundColor=16161c&inkColor=1c1c1c&seed=Impostiq" width="48" height="48" style="border-radius: 8px;"></a> | **Gaze 3D** | Animated 3D-styled retro characters with geometric shapes and expressive eyes. |
+| **8** | <a href="#!"><img src="https://api.dicebear.com/11.x/gaze-3d/svg?animation=true&bodyColor=cccccc&blinkAnimation=false&shapeVariant=arch,circle,column,diamond,hexagon,octagon,pentagon,pill,square,triangle&eyesVariant=bars,beans,happy,squint&backgroundColor=16161a&inkColor=1c1c1c&seed=Impostiq" width="48" height="48" style="border-radius: 8px;"></a> | **Gaze 3D** | Animated 3D-styled retro characters with geometric shapes and expressive eyes. |
 | **9** | <a href="#!"><img src="https://i.ibb.co/27LkvNY7/Impostiq-Avatar-Style-shape-face.png" width="48" height="48" style="border-radius: 8px;"></a> | **Shape Face** | Minimalist geometric shape characters with varied face positions and expressions. |
 
-<h4>Secret Agent Easter Eggs</h4>
-<p>Typing specific classified spy codenames (such as <code>James Bond</code> or <code>007</code>) bypasses the random vector generator entirely and assigns hidden secret agent visuals.</p>
+<h4>Easter Eggs</h4>
+<ul>
+  <li><strong>Secret Agent Avatars:</strong> Typing specific classified spy codenames (such as <code>James Bond</code> or <code>007</code>) bypasses the random vector generator entirely and assigns hidden secret agent visuals.</li>
+  <li><strong>Dizzy Imposter:</strong> Receiving the Imposter card on a mobile device and shaking your phone vigorously triggers a secret <em>"Dizzy Imposter"</em> card transformation with custom haptic feedback.</li>
+</ul>
 
 <br>
 
