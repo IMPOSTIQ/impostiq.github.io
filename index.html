@@ -7453,15 +7453,32 @@
                 const oldLobbyId = params.get('lobbyId'); 
                 const oldPassword = params.get('password');
                 
+                let parsedInvite = null;
                 if (inviteCode && inviteCode.length === 10) {
                     const decoded = decodeInviteCode(inviteCode);
                     if (decoded) {
-                        setInitialLobbyParams({ lobbyId: decoded.lobbyId, password: decoded.password });
-                        window.history.replaceState({}, document.title, window.location.pathname);
+                        parsedInvite = { lobbyId: decoded.lobbyId, password: decoded.password };
                     }
                 } else if (oldLobbyId) {
-                    setInitialLobbyParams({ lobbyId: oldLobbyId, password: oldPassword || '' });
+                    parsedInvite = { lobbyId: oldLobbyId, password: oldPassword || '' };
+                }
+
+                if (parsedInvite) {
+                    setInitialLobbyParams(parsedInvite);
+                    try {
+                        sessionStorage.setItem('impostiq_pending_invite', JSON.stringify(parsedInvite));
+                    } catch {}
                     window.history.replaceState({}, document.title, window.location.pathname);
+                } else {
+                    try {
+                        const saved = sessionStorage.getItem('impostiq_pending_invite');
+                        if (saved) {
+                            const parsed = JSON.parse(saved);
+                            if (parsed && parsed.lobbyId) {
+                                setInitialLobbyParams({ lobbyId: parsed.lobbyId, password: parsed.password || '' });
+                            }
+                        }
+                    } catch {}
                 }
                 
                 const authUnsubscribe = auth.onAuthStateChanged(firebaseUser => {
@@ -7901,6 +7918,8 @@
                 setLobbyId(null);
                 setLobbyData(null);
                 setLobbyPlayers([]);
+                setInitialLobbyParams(null);
+                try { sessionStorage.removeItem('impostiq_pending_invite'); } catch {}
                 latestLobbyData.current = null;
                 previousGameStateRef.current = null;
 
@@ -7958,6 +7977,8 @@
                     isHost: true,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                try { sessionStorage.removeItem('impostiq_pending_invite'); } catch {}
+                setInitialLobbyParams(null);
                 setLobbyId(newLobbyId);
             };
 
@@ -8003,6 +8024,8 @@
                 const currentUid = auth.currentUser.uid; 
                 
                 if (playersSnapshot.docs.some(doc => doc.id === currentUid)) {
+                    try { sessionStorage.removeItem('impostiq_pending_invite'); } catch {}
+                    setInitialLobbyParams(null);
                     setLobbyId(lobbyIdToJoin);
                     return;
                 }
@@ -8033,6 +8056,8 @@
                     avatarStyle: avatarStyle || 0,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                try { sessionStorage.removeItem('impostiq_pending_invite'); } catch {}
+                setInitialLobbyParams(null);
                 setLobbyId(lobbyIdToJoin);
             };
             
